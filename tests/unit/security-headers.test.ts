@@ -14,6 +14,7 @@ import {
   profileNameFromEnv,
   readSecurityHeaders,
   resolveProfile,
+  toPagesHeadersFile,
   type SecurityHeadersConfig,
 } from '../../config/security-headers.ts';
 
@@ -229,5 +230,23 @@ describe('helpers', () => {
       local,
     );
     expect(Object.fromEntries(set)).toEqual({ ...local.headers, 'Cache-Control': 'no-cache' });
+  });
+
+  it('toPagesHeadersFile writes the production policy and detaches Cache-Control per rule', () => {
+    const production = resolveProfile(config, 'production');
+    const text = toPagesHeadersFile(production);
+    const lines = text.split('\n');
+    expect(lines[1]).toBe('/*');
+    for (const [name, value] of Object.entries(production.headers)) {
+      expect(lines).toContain(`  ${name}: ${value}`);
+    }
+    expect(text).toContain('upgrade-insecure-requests');
+    expect(lines).toContain('  Cache-Control: no-cache');
+    // Rules equal to the default add nothing; the others detach it first.
+    expect(text).not.toMatch(/^\/sw\.js$/m);
+    expect(text).toContain(
+      '/assets/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n',
+    );
+    expect(text.endsWith('\n')).toBe(true);
   });
 });

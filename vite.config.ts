@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { vitestThresholds } from './config/coverage-thresholds.ts';
 import {
+  pagesHeadersFile,
   profileNameFromEnv,
   readSecurityHeaders,
   resolveProfile,
@@ -18,8 +19,9 @@ const simGlob = '**/*.sim.test.{ts,tsx}';
 // ARCHITECTURE §20 headers from config/security-headers.json (TASK-034). `vite preview`
 // serves the `local` profile by default (TASK-040); AWL_HEADER_PROFILE=production serves the
 // exact production policy. The dev server gets no CSP (Vite's dev client needs inline scripts).
+const securityHeaders = readSecurityHeaders(import.meta.dirname);
 const headerProfile = resolveProfile(
-  readSecurityHeaders(import.meta.dirname),
+  securityHeaders,
   profileNameFromEnv(process.env['AWL_HEADER_PROFILE']),
 );
 
@@ -37,6 +39,8 @@ export default defineConfig({
   plugins: [
     react(),
     securityHeadersPreview(headerProfile),
+    // Cloudflare Pages reads dist/_headers; always the exact production policy.
+    pagesHeadersFile(resolveProfile(securityHeaders, 'production')),
     // Offline + installable (NFR-010, ADR-010). Our own worker; the plugin injects the
     // hashed precache list. Registration is in src/infrastructure/pwa/register.ts.
     VitePWA({

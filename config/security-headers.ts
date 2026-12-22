@@ -230,6 +230,40 @@ export function applyProfileHeaders(
 }
 
 /**
+ * The profile as a Cloudflare Pages `_headers` file (TASK-611). Every path gets the security
+ * headers and the default Cache-Control; a rule with another value first detaches the default
+ * (`! Cache-Control`), because Pages joins repeated headers with a comma.
+ */
+export function toPagesHeadersFile(profile: ResolvedHeaderProfile): string {
+  const policy = profile.cacheControl;
+  const lines = ['# Generated from config/security-headers.json by vite build. Do not edit.', '/*'];
+  for (const [name, value] of Object.entries(profile.headers)) {
+    lines.push(`  ${name}: ${value}`);
+  }
+  lines.push(`  Cache-Control: ${policy.default}`);
+  for (const rule of policy.rules) {
+    if (rule.value === policy.default) {
+      continue;
+    }
+    for (const path of rule.paths) {
+      lines.push(path, '  ! Cache-Control', `  Cache-Control: ${rule.value}`);
+    }
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+/** Writes `_headers` (production profile) into the build output for Cloudflare Pages. */
+export function pagesHeadersFile(profile: ResolvedHeaderProfile): Plugin {
+  return {
+    name: 'awl:pages-headers',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: '_headers', source: toPagesHeadersFile(profile) });
+    },
+  };
+}
+
+/**
  * Applies the profile to every `vite preview` response. The middleware runs before Vite's
  * static file server (sirv), which keeps headers that are already set, so the per-path
  * Cache-Control survives. `preview.headers` carries the same values as a second layer.
