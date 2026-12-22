@@ -1,0 +1,107 @@
+{
+  "matchIt": {
+    "id": "matchIt",
+    "trains": ["SK-01", "SK-02", "SK-03", "SK-04", "SK-05", "SK-06", "SK-07", "SK-08", "SK-09"],
+    "perBand": {
+      "A": {
+        "pairs": 3,
+        "faces": ["digital"],
+        "memory": false
+      },
+      "B": {
+        "pairs": 6,
+        "faces": ["digital"],
+        "memory": true
+      },
+      "C": {
+        "pairs": 8,
+        "faces": ["digital", "phrase"],
+        "memory": true
+      }
+    }
+  },
+  "myDay": {
+    "id": "myDay",
+    "trains": ["SK-10", "SK-11", "SK-04", "SK-05", "SK-06", "SK-07"],
+    "scenes": [
+      {
+        "id": "wakeUp",
+        "bands": ["A", "B", "C"],
+        "window": {
+          "from": 360,
+          "to": 450
+        },
+        "anchor": {
+          "A": 420,
+          "B": 405,
+          "C": 405
+        }
+      },
+      {
+        "id": "breakfast",
+        "bands": ["A", "B", "C"],
+        "window": {
+          "from": 390,
+          "to": 480
+        },
+        "anchor": {
+          "A": 450,
+          "B": 435,
+          "C": 435
+        }
+      },
+      {
+        "id": "leaveHome",
+        "bands": ["B", "C"],
+        "window": {
+          "from": 420,
+          "to": 510
+        },
+        "anchor": {
+          "A": 465,
+          "B": 465,
+          "C": 465
+        }
+      },
+      {
+        "id": "lunch",
+        "bands": ["A", "B", "C"],
+        "window": {
+          "from": 720,
+          "to": 810
+        },
+        "anchor": {
+          "A": 750,
+          "B": 750,
+          "C": 750
+        }
+      },
+      {
+        "id": "playOutside",
+        "bands": ["A", "B", "C"],
+        "window": {
+          "from": 900,
+          "to": 1020
+        },
+        "anchor": {
+          "A": 960,
+          "B": 960,
+          "C": 960
+        }
+      },
+      {
+        "id": "bedtime",
+        "bands": ["A", "B", "C"],
+        "window": {
+          "from": 1140,
+          "to": 1260
+        },
+        "anchor": {
+          "A": 1200,
+          "B": 1200,
+          "C": 1200
+        }
+      }
+    ]
+  }
+}

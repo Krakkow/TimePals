@@ -1,0 +1,371 @@
+{
+  "L0": [
+    {
+      "id": "L0.1",
+      "textKey": "lesson.L0.1",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 10,
+          "m": 10
+        }
+      }
+    },
+    {
+      "id": "L0.2",
+      "textKey": "lesson.L0.2",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 10,
+          "m": 10
+        },
+        "highlight": [
+          {
+            "kind": "hourHand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L0.3",
+      "textKey": "lesson.L0.3",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 10,
+          "m": 10
+        },
+        "highlight": [
+          {
+            "kind": "minuteHand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L0.4",
+      "textKey": "lesson.L0.4",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 10,
+          "m": 10
+        }
+      },
+      "interaction": {
+        "kind": "tapPart",
+        "target": {
+          "kind": "hourHand"
+        }
+      }
+    }
+  ],
+  "L1": [
+    {
+      "id": "L1.1",
+      "textKey": "lesson.L1.1",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 12,
+          "m": 0
+        },
+        "highlight": [
+          {
+            "kind": "minuteHand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L1.2",
+      "textKey": "lesson.L1.2",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 3,
+          "m": 0
+        },
+        "highlight": [
+          {
+            "kind": "hourHand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L1.3",
+      "textKey": "lesson.L1.3",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 8,
+          "m": 0
+        },
+        "highlight": [
+          {
+            "kind": "hourHand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L1.4",
+      "textKey": "lesson.L1.4",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 2,
+          "m": 0
+        }
+      },
+      "interaction": {
+        "kind": "setClock",
+        "target": {
+          "h": 5,
+          "m": 0
+        },
+        "start": {
+          "h": 2,
+          "m": 0
+        },
+        "granularity": 5
+      }
+    }
+  ],
+  "L2": [
+    {
+      "id": "L2.1",
+      "textKey": "lesson.L2.1",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 4,
+          "m": 30
+        },
+        "highlight": [
+          {
+            "kind": "minuteHand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L2.2",
+      "textKey": "lesson.L2.2",
+      "demo": {
+        "kind": "animateMinute",
+        "from": {
+          "h": 4,
+          "m": 0
+        },
+        "to": {
+          "h": 4,
+          "m": 30
+        }
+      }
+    },
+    {
+      "id": "L2.3",
+      "textKey": "lesson.L2.3",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 1,
+          "m": 0
+        }
+      },
+      "interaction": {
+        "kind": "setClock",
+        "target": {
+          "h": 4,
+          "m": 30
+        },
+        "start": {
+          "h": 1,
+          "m": 0
+        },
+        "granularity": 5
+      }
+    }
+  ],
+  "L3": [
+    {
+      "id": "L3.1",
+      "textKey": "lesson.L3.1",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 2,
+          "m": 15
+        },
+        "highlight": [
+          {
+            "kind": "minuteHand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L3.2",
+      "textKey": "lesson.L3.2",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 2,
+          "m": 45
+        },
+        "highlight": [
+          {
+            "kind": "minuteHand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L3.3",
+      "textKey": "lesson.L3.3",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 6,
+          "m": 0
+        }
+      },
+      "interaction": {
+        "kind": "setClock",
+        "target": {
+          "h": 2,
+          "m": 15
+        },
+        "start": {
+          "h": 6,
+          "m": 0
+        },
+        "granularity": 5
+      }
+    }
+  ],
+  "L4": [
+    {
+      "id": "L4.1",
+      "textKey": "lesson.L4.1",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 1,
+          "m": 0
+        },
+        "showMinuteRing": true
+      }
+    },
+    {
+      "id": "L4.2",
+      "textKey": "lesson.L4.2",
+      "demo": {
+        "kind": "animateMinute",
+        "from": {
+          "h": 1,
+          "m": 0
+        },
+        "to": {
+          "h": 1,
+          "m": 20
+        }
+      }
+    },
+    {
+      "id": "L4.3",
+      "textKey": "lesson.L4.3",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 1,
+          "m": 20
+        },
+        "showMinuteRing": true,
+        "highlight": [
+          {
+            "kind": "minuteHand"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L4.4",
+      "textKey": "lesson.L4.4",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 6,
+          "m": 0
+        }
+      },
+      "interaction": {
+        "kind": "setClock",
+        "target": {
+          "h": 6,
+          "m": 25
+        },
+        "start": {
+          "h": 6,
+          "m": 0
+        },
+        "granularity": 5
+      }
+    }
+  ],
+  "L5": [
+    {
+      "id": "L5.1",
+      "textKey": "lesson.L5.1",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 9,
+          "m": 37
+        },
+        "showMinuteRing": true
+      }
+    },
+    {
+      "id": "L5.2",
+      "textKey": "lesson.L5.2",
+      "demo": {
+        "kind": "animateMinute",
+        "from": {
+          "h": 9,
+          "m": 30
+        },
+        "to": {
+          "h": 9,
+          "m": 37
+        }
+      }
+    },
+    {
+      "id": "L5.3",
+      "textKey": "lesson.L5.3",
+      "demo": {
+        "kind": "clock",
+        "time": {
+          "h": 9,
+          "m": 30
+        }
+      },
+      "interaction": {
+        "kind": "setClock",
+        "target": {
+          "h": 9,
+          "m": 37
+        },
+        "start": {
+          "h": 9,
+          "m": 30
+        },
+        "granularity": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Optional pre-push hook (TASK-036; ADR-019; ARCHITECTURE §23). Opt in per clone:
+#   npm run hooks:enable      (runs: git config core.hooksPath .githooks)
+# Opt out:
+#   npm run hooks:disable     (runs: git config --unset core.hooksPath)
+# Bypass once:
+#   git push --no-verify
+# The bypass is why `npm run verify` before merging stays a process rule (ARCH-RISK-010).
+# POSIX sh: Git for Windows runs it through its bundled shell.
+
+echo "pre-push: running npm run verify:quick (bypass once with: git push --no-verify)"
+if ! npm run verify:quick; then
+  echo "pre-push: verify:quick failed, push blocked." >&2
+  exit 1
+fi

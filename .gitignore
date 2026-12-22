@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Test and verification output
+coverage/
+reports/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+
+# Environment files (secrets such as TTS_API_KEY). The template is committed.
+.env*
+!.env.example
+
+# Kept on the maintainer's machine only: planning documents and the Claude agent kit
+docs/
+.claude/
+QUICKSTART.md
+
+# Logs and OS / editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Playwright MCP scratch output
+.playwright-mcp/

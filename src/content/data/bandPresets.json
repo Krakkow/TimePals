@@ -1,0 +1,59 @@
+{
+  "A": {
+    "band": "A",
+    "theme": "playful",
+    "narrationAutoplay": true,
+    "minTargetPx": 64,
+    "initialUnlocks": [0, 1],
+    "visibleLevels": {
+      "mvp": [0, 1, 2, 3, 4, 5],
+      "r11": [0, 1, 2, 3, 4, 5]
+    },
+    "games": ["matchIt", "myDay"],
+    "exploreGranularity": 5,
+    "failureFreeFraming": true,
+    "showNiqqud": true,
+    "showNumericScore": false,
+    "feedbackTone": "gentle",
+    "mascot": "full",
+    "celebration": "full"
+  },
+  "B": {
+    "band": "B",
+    "theme": "playful",
+    "narrationAutoplay": false,
+    "minTargetPx": 48,
+    "initialUnlocks": [0, 1],
+    "visibleLevels": {
+      "mvp": [0, 1, 2, 3, 4, 5],
+      "r11": [0, 1, 2, 3, 4, 5]
+    },
+    "games": ["matchIt", "myDay"],
+    "exploreGranularity": 1,
+    "failureFreeFraming": false,
+    "showNiqqud": true,
+    "showNumericScore": true,
+    "feedbackTone": "standard",
+    "mascot": "full",
+    "celebration": "full"
+  },
+  "C": {
+    "band": "C",
+    "theme": "clean",
+    "narrationAutoplay": false,
+    "minTargetPx": 48,
+    "initialUnlocks": [0, 1, 2, 3, 4],
+    "visibleLevels": {
+      "mvp": [0, 1, 2, 3, 4, 5],
+      "r11": [0, 1, 2, 3, 4, 5]
+    },
+    "games": ["matchIt", "myDay"],
+    "exploreGranularity": 1,
+    "failureFreeFraming": false,
+    "showNiqqud": false,
+    "showNumericScore": true,
+    "feedbackTone": "brief",
+    "mascot": "subtle",
+    "celebration": "subtle"
+  }
+}

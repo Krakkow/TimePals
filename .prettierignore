@@ -1,0 +1,20 @@
+# Generated or tool-owned output
+dist/
+coverage/
+reports/
+playwright-report/
+test-results/
+package-lock.json
+src/generated/
+
+# Authored prose and the agent framework are reviewed as written, not reformatted.
+*.md
+docs/
+.claude/
+
+# Reviewed, hashed artefacts (QUALITY_GATES R-6): byte-stable, never reformatted.
+content-review/
+public/
+
+# Runtime files an IDE extension drops here; self-gitignored, not project code.
+.github/modernize/

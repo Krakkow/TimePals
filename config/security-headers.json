@@ -1,0 +1,42 @@
+{
+  "$comment": "Single source of the HTTP security headers (ARCHITECTURE §20, ADR-015, TASK-034). `production` is the exact ARCH §20 policy and is pinned to it by tests/unit/security-headers.test.ts. `local` is used by `vite preview` on plain http://127.0.0.1 and differs from production ONLY by `removeCspDirectives` (TASK-040, docs/spikes/TASK-040-csp-localhost.md). Converting this file to a host format is deferred (TASK-611).",
+  "production": {
+    "headers": {
+      "Content-Security-Policy": [
+        "default-src 'self'",
+        "script-src 'self'",
+        "style-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "media-src 'self'",
+        "connect-src 'self'",
+        "worker-src 'self'",
+        "manifest-src 'self'",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'none'",
+        "frame-ancestors 'none'",
+        "upgrade-insecure-requests"
+      ],
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "cacheControl": {
+      "default": "no-cache",
+      "rules": [
+        { "paths": ["/", "/index.html", "/sw.js"], "value": "no-cache" },
+        {
+          "paths": ["/assets/*", "/audio/*", "/sfx/*"],
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  },
+  "local": {
+    "removeCspDirectives": ["upgrade-insecure-requests"],
+    "reason": "TASK-040: WebKit upgrades every same-origin subresource on http://localhost and http://127.0.0.1 to https:// under upgrade-insecure-requests, so the page cannot load. Chromium and Firefox are unaffected. HSTS is kept: all 3 engines ignore it over plain HTTP."
+  }
+}

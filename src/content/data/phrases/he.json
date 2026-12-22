@@ -1,0 +1,215 @@
+{
+  "lang": "he",
+  "rulesVersion": 1,
+  "hours": {
+    "1": {
+      "word": "אַחַת",
+      "status": "confirmed",
+      "note": "P-c1; confirmed by the reviewer in R1 (2026-12-22)"
+    },
+    "2": {
+      "word": "שְׁתַּיִים",
+      "status": "confirmed",
+      "note": "P-c1; full spelling under niqqud is review question C1; confirmed by the reviewer in R1 (2026-12-22)"
+    },
+    "3": {
+      "word": "שָׁלוֹשׁ",
+      "status": "confirmed"
+    },
+    "4": {
+      "word": "אַרְבַּע",
+      "status": "confirmed"
+    },
+    "5": {
+      "word": "חָמֵשׁ",
+      "status": "confirmed"
+    },
+    "6": {
+      "word": "שֵׁשׁ",
+      "status": "confirmed"
+    },
+    "7": {
+      "word": "שֶׁבַע",
+      "status": "confirmed"
+    },
+    "8": {
+      "word": "שְׁמוֹנֶה",
+      "status": "confirmed"
+    },
+    "9": {
+      "word": "תֵּשַׁע",
+      "status": "confirmed"
+    },
+    "10": {
+      "word": "עֶשֶׂר",
+      "status": "confirmed"
+    },
+    "11": {
+      "word": "אַחַת עֶשְׂרֵה",
+      "status": "confirmed"
+    },
+    "12": {
+      "word": "שְׁתֵּים עֶשְׂרֵה",
+      "status": "confirmed",
+      "note": "P-c2 and the OQ-13 spelling (review A7, A8); confirmed by the reviewer in R1 (2026-12-22)"
+    }
+  },
+  "hoursWithLamed": {
+    "1": "לְאַחַת",
+    "2": "לִשְׁתַּיִים",
+    "3": "לְשָׁלוֹשׁ",
+    "4": "לְאַרְבַּע",
+    "5": "לְחָמֵשׁ",
+    "6": "לְשֵׁשׁ",
+    "7": "לְשֶׁבַע",
+    "8": "לִשְׁמוֹנֶה",
+    "9": "לְתֵשַׁע",
+    "10": "לְעֶשֶׂר",
+    "11": "לְאַחַת עֶשְׂרֵה",
+    "12": "לִשְׁתֵּים עֶשְׂרֵה"
+  },
+  "minuteNumbers": {
+    "21": "עֶשְׂרִים וְאַחַת",
+    "22": "עֶשְׂרִים וּשְׁתַּיִים",
+    "23": "עֶשְׂרִים וְשָׁלוֹשׁ",
+    "24": "עֶשְׂרִים וְאַרְבַּע",
+    "26": "עֶשְׂרִים וְשֵׁשׁ",
+    "27": "עֶשְׂרִים וְשֶׁבַע",
+    "28": "עֶשְׂרִים וּשְׁמוֹנֶה",
+    "29": "עֶשְׂרִים וְתֵשַׁע",
+    "31": "שְׁלוֹשִׁים וְאַחַת",
+    "32": "שְׁלוֹשִׁים וּשְׁתַּיִים",
+    "33": "שְׁלוֹשִׁים וְשָׁלוֹשׁ",
+    "34": "שְׁלוֹשִׁים וְאַרְבַּע",
+    "36": "שְׁלוֹשִׁים וְשֵׁשׁ",
+    "37": "שְׁלוֹשִׁים וְשֶׁבַע",
+    "38": "שְׁלוֹשִׁים וּשְׁמוֹנֶה",
+    "39": "שְׁלוֹשִׁים וְתֵשַׁע",
+    "41": "אַרְבָּעִים וְאַחַת",
+    "42": "אַרְבָּעִים וּשְׁתַּיִים",
+    "43": "אַרְבָּעִים וְשָׁלוֹשׁ",
+    "44": "אַרְבָּעִים וְאַרְבַּע",
+    "46": "אַרְבָּעִים וְשֵׁשׁ",
+    "47": "אַרְבָּעִים וְשֶׁבַע",
+    "48": "אַרְבָּעִים וּשְׁמוֹנֶה",
+    "49": "אַרְבָּעִים וְתֵשַׁע",
+    "51": "חֲמִישִּׁים וְאַחַת",
+    "52": "חֲמִישִּׁים וּשְׁתַּיִים",
+    "53": "חֲמִישִּׁים וְשָׁלוֹשׁ",
+    "54": "חֲמִישִּׁים וְאַרְבַּע",
+    "56": "חֲמִישִּׁים וְשֵׁשׁ",
+    "57": "חֲמִישִּׁים וְשֶׁבַע",
+    "58": "חֲמִישִּׁים וּשְׁמוֹנֶה",
+    "59": "חֲמִישִּׁים וְתֵשַׁע"
+  },
+  "minuteNumbersWithVav": {
+    "2": "וּשְׁתֵּי",
+    "3": "וְשָׁלוֹשׁ",
+    "4": "וְאַרְבַּע",
+    "6": "וְשֵׁשׁ",
+    "7": "וְשֶׁבַע",
+    "8": "וּשְׁמוֹנֶה",
+    "9": "וְתֵשַׁע",
+    "11": "וְאַחַת עֶשְׂרֵה",
+    "12": "וּשְׁתֵּים עֶשְׂרֵה",
+    "13": "וּשְׁלוֹשׁ עֶשְׂרֵה",
+    "14": "וְאַרְבַּע עֶשְׂרֵה",
+    "16": "וְשֵׁשׁ עֶשְׂרֵה",
+    "17": "וּשְׁבַע עֶשְׂרֵה",
+    "18": "וּשְׁמוֹנֶה עֶשְׂרֵה",
+    "19": "וּתְשַׁע עֶשְׂרֵה"
+  },
+  "oClock": {
+    "template": "{hour}",
+    "status": "confirmed",
+    "note": ":00 — \"שלוש\" vs \"שלוש בדיוק\" (review A5); confirmed by the reviewer in R1 (2026-12-22)"
+  },
+  "toFormFromMinute": 35,
+  "fixedMinutes": {
+    "5": {
+      "template": "{hour} וְחֲמִישָּׁה",
+      "status": "confirmed",
+      "note": "UD-13"
+    },
+    "10": {
+      "template": "{hour} וְעֲשָׂרָה",
+      "status": "confirmed",
+      "note": "UD-13"
+    },
+    "15": {
+      "template": "{hour} וָרֶבַע",
+      "status": "confirmed",
+      "note": "UD-11"
+    },
+    "20": {
+      "template": "{hour} וְעֶשְׂרִים",
+      "status": "confirmed",
+      "note": "P-a (review A1); confirmed by the reviewer in R1 (2026-12-22)"
+    },
+    "25": {
+      "template": "{hour} עֶשְׂרִים וְחָמֵשׁ",
+      "status": "confirmed",
+      "note": "UD-11"
+    },
+    "30": {
+      "template": "{hour} וָחֵצִי",
+      "status": "confirmed"
+    },
+    "35": {
+      "template": "עֶשְׂרִים וְחֲמִישָּׁה {toNextHour}",
+      "status": "confirmed",
+      "note": "UD-11"
+    },
+    "40": {
+      "template": "עֶשְׂרִים {toNextHour}",
+      "status": "confirmed",
+      "note": "UD-11"
+    },
+    "45": {
+      "template": "רֶבַע {toNextHour}",
+      "status": "confirmed",
+      "note": "UD-11"
+    },
+    "50": {
+      "template": "עֲשָׂרָה {toNextHour}",
+      "status": "confirmed",
+      "note": "UD-11"
+    },
+    "55": {
+      "template": "חֲמִישָּׁה {toNextHour}",
+      "status": "confirmed",
+      "note": "UD-11"
+    }
+  },
+  "countUp": [
+    {
+      "from": 1,
+      "to": 1,
+      "row": {
+        "template": "{hour} וְדַקָּה",
+        "status": "confirmed",
+        "note": "P-b3 (review A3); confirmed by the reviewer in R1 (2026-12-22)"
+      }
+    },
+    {
+      "from": 2,
+      "to": 19,
+      "row": {
+        "template": "{hour} {nWithVav} דַּקּוֹת",
+        "status": "confirmed",
+        "note": "P-b1 (review A2); confirmed by the reviewer in R1 (2026-12-22)"
+      }
+    },
+    {
+      "from": 21,
+      "to": 59,
+      "row": {
+        "template": "{hour} {n}",
+        "status": "confirmed",
+        "note": "P-b2 (review A4); confirmed by the reviewer in R1 (2026-12-22)"
+      }
+    }
+  ],
+  "sentencePrefix": "הַשָּׁעָה",
+  "forbidden": ["אחד", "שניים", "שנים עשר", "שתיים דקות", "אחת דקות", "שתי ו", "עשרים ושתי "]
+}

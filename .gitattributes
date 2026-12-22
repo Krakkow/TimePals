@@ -1,0 +1,30 @@
+# Force LF for every text file on every OS (QUALITY_GATES R-6: sign-off hashes
+# must be stable across machines). Overrides a local core.autocrlf setting.
+* text=auto eol=lf
+
+# Text files that are hashed or reviewed: always LF, never auto-detected.
+*.tsv  text eol=lf
+*.json text eol=lf
+*.ts   text eol=lf
+*.tsx  text eol=lf
+*.md   text eol=lf
+*.sh   text eol=lf
+.githooks/* text eol=lf
+
+# Binary assets: no line-ending conversion, no textual diff.
+*.mp3   binary
+*.wav   binary
+*.ogg   binary
+*.m4a   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.zip   binary
+*.pdf   binary

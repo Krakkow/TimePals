@@ -1,0 +1,138 @@
+.clock {
+  max-width: 100%;
+  height: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: visible;
+}
+
+.interactive .hand {
+  cursor: grab;
+}
+
+.interactive .dragging {
+  cursor: grabbing;
+}
+
+.rim {
+  fill: var(--clock-rim);
+}
+
+.face {
+  fill: var(--clock-face);
+}
+
+.tick {
+  stroke: var(--clock-tick);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.tickBig {
+  stroke: var(--clock-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.number {
+  fill: var(--clock-ink);
+  font: 700 15px var(--font-display);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.numberOn {
+  fill: var(--accent-strong);
+  font-size: 19px;
+}
+
+.ring {
+  fill: var(--clock-ring);
+  font: 700 7.5px var(--font-body);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.hit {
+  stroke: transparent;
+  fill: transparent;
+  stroke-linecap: round;
+}
+
+.hourHand {
+  stroke: var(--hour-hand);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.hourKnob {
+  fill: var(--hour-hand);
+}
+
+.minuteHand {
+  stroke: var(--minute-hand);
+  stroke-width: 4.2;
+  stroke-linecap: round;
+}
+
+.minuteKnob {
+  fill: var(--clock-face);
+  stroke: var(--minute-hand);
+  stroke-width: 2.5;
+}
+
+.pin {
+  fill: var(--clock-ink);
+}
+
+.hand:focus {
+  outline: none;
+}
+
+.hand:focus-visible .hourHand,
+.hand:focus-visible .minuteHand {
+  filter: drop-shadow(0 0 3px var(--focus));
+}
+
+.handOn .hourHand,
+.handOn .minuteHand {
+  /* Static glow; only opacity animates (compositor-only, NFR-022). */
+  filter: drop-shadow(0 0 4px var(--accent));
+  animation: glow 1.2s ease-in-out infinite alternate;
+}
+
+.ghost line {
+  opacity: 0.32;
+  stroke-dasharray: 3 3;
+}
+
+.tapTarget {
+  cursor: pointer;
+}
+
+.tapTarget:focus {
+  outline: none;
+}
+
+.tapTarget:focus-visible .hit {
+  stroke: var(--focus);
+  stroke-width: 2;
+}
+
+@keyframes glow {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handOn .hourHand,
+  .handOn .minuteHand {
+    animation: none;
+    filter: drop-shadow(0 0 3px var(--accent));
+  }
+}
