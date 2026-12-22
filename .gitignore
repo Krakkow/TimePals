@@ -34,3 +34,6 @@ Thumbs.db
 
 # Playwright MCP scratch output
 .playwright-mcp/
+
+# Cloudflare wrangler local state
+.wrangler/
