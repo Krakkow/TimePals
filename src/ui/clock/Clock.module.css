@@ -42,6 +42,20 @@
   dominant-baseline: central;
 }
 
+.roman {
+  font:
+    700 11.5px Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.4px;
+}
+
+.tickHour {
+  stroke: var(--clock-ink);
+  stroke-width: 4;
+  stroke-linecap: butt;
+}
+
 .numberOn {
   fill: var(--accent-strong);
   font-size: 19px;

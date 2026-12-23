@@ -53,7 +53,7 @@
     "showNiqqud": false,
     "showNumericScore": true,
     "feedbackTone": "brief",
-    "mascot": "subtle",
+    "mascot": "off",
     "celebration": "subtle"
   }
 }

@@ -1,6 +1,7 @@
 // Pure release checks used by scripts/verify (VQ-6, VF-11-budgets, VF-12, VF-13).
 // Each returns a list of problems; an empty list is a pass.
 import type { PersistedStateV1 } from '../../src/application/persistence/state.ts';
+import { STAGES } from '../../src/domain/challenge/questions.ts';
 import { stripNiqqud } from '../../src/domain/phrases/engine.ts';
 import { SUB_SKILLS, type TalliedMistake } from '../../src/domain/types.ts';
 
@@ -191,6 +192,13 @@ export function maxSizeState(): PersistedStateV1 {
       ),
       mistakeTotals: Object.fromEntries(MISTAKES.map((m) => [m, big * 10])),
       suggestion: { key: 'game:matchIt', dismissedAtSession: big * 8 },
+    },
+    challenge: {
+      xp: 100_000_000,
+      timer: false,
+      stages: Object.fromEntries(
+        STAGES.map((s) => [s, { best: 99_999_999, cleared: true, plays: 100000 }]),
+      ),
     },
   };
 }

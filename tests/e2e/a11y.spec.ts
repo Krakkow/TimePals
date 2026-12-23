@@ -11,7 +11,7 @@ type Theme = 'playful' | 'clean';
 const label = (lang: Lang, key: keyof typeof en) =>
   (lang === 'he' ? he[key] : en[key]).normalize('NFC');
 
-function state(lang: Lang, theme: Theme, band: 'B' | null) {
+function state(lang: Lang, theme: Theme, band: 'B' | 'C' | null) {
   const lp = (mastered: boolean) => ({
     unlocked: true,
     bestStars: mastered ? 2 : 0,
@@ -115,6 +115,21 @@ for (const lang of ['en', 'he'] as const) {
         test.use({ initialStorage: { 'awl.state': state(lang, theme, null) } });
         test('band screen', async ({ app, page }) => {
           await app.open();
+          await expect(page.getByRole('main')).toBeVisible();
+          expect(await blocking(page)).toEqual([]);
+        });
+      });
+
+      test.describe('challenge track', () => {
+        test.use({ initialStorage: { 'awl.state': state(lang, theme, 'C') } });
+        test('challenge home', async ({ app, page }) => {
+          await app.open({ seed: 5 });
+          await expect(page.locator('[data-stage]').first()).toBeVisible();
+          expect(await blocking(page)).toEqual([]);
+        });
+        test('challenge question', async ({ app, page }) => {
+          await app.open({ seed: 5 });
+          await page.locator('[data-stage="hours"] button').click();
           await expect(page.getByRole('main')).toBeVisible();
           expect(await blocking(page)).toEqual([]);
         });

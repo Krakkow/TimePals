@@ -6,6 +6,12 @@ import {
   type Settings,
 } from '../../application/persistence/state.ts';
 import type { ContentBundle } from '../../application/ports.ts';
+import {
+  applyRound,
+  unlockAllStages,
+  type RoundSummary,
+  type StageId,
+} from '../../domain/challenge/index.ts';
 import { gameRecordAfter } from '../../domain/games/games.ts';
 import {
   applyBandChange,
@@ -34,6 +40,8 @@ export type AppAction =
   | { type: 'lessonDone'; level: LevelId }
   | { type: 'gameFinished'; game: GameId; score: number; outOf: number; tutor: TutorStateV1 }
   | { type: 'dismissOffer'; key: SuggestionKey }
+  | { type: 'challengeFinished'; stage: StageId; summary: RoundSummary }
+  | { type: 'setChallengeTimer'; on: boolean }
   | { type: 'unlockAll' }
   | { type: 'resetProgress' }
   | { type: 'resetTutor' };
@@ -88,12 +96,17 @@ export function appReducer(
       };
     case 'dismissOffer':
       return { ...s, tutor: dismissOffer(s.tutor, a.key, sessionCount(s.progress)) };
+    case 'challengeFinished':
+      return { ...s, challenge: applyRound(s.challenge, a.stage, a.summary).progress };
+    case 'setChallengeTimer':
+      return { ...s, challenge: { ...s.challenge, timer: a.on } };
     case 'unlockAll': {
       const progress = unlockAll(s.progress, preset, 'mvp');
       // Games unlock with L1 mastery (FR-121); "unlock all" opens them via the flag below.
       return {
         ...s,
         progress: { ...progress },
+        challenge: unlockAllStages(s.challenge),
         games: {
           ...s.games,
           matchIt: s.games.matchIt ?? { plays: 0, bestScore: 0, bestOutOf: 0 },

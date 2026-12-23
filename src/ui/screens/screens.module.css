@@ -600,3 +600,192 @@
 .resultStars > span {
   font-size: inherit;
 }
+
+/* ---------------------------------------------------------------- Band C challenge track */
+
+.cxRank {
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: grid;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+
+.cxRankRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cxRankName {
+  font: 900 1.35rem var(--font-display);
+}
+
+.cxXp {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.cxBar,
+.cxTimer {
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.cxBarFill,
+.cxTimerFill {
+  display: block;
+  height: 100%;
+  background: var(--sun);
+  transform-origin: left center;
+}
+
+[dir='rtl'] .cxBarFill,
+[dir='rtl'] .cxTimerFill {
+  transform-origin: right center;
+}
+
+.cxNext {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.cxStages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.cxStage {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-inline-start: 6px solid var(--accent);
+}
+
+.cxStage > .cxStageText {
+  flex: 1;
+  min-width: 0;
+}
+
+.cxLocked {
+  background: var(--bg-deco);
+  box-shadow: none;
+  border-inline-start-color: var(--locked);
+  color: var(--ink-soft);
+}
+
+.cxStageName {
+  margin: 0;
+  font: 800 1.1rem var(--font-display);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.cxCleared {
+  font: 700 0.85rem var(--font-body);
+  color: var(--good);
+}
+
+.cxAbout,
+.cxBest {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.cxBest {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.cxHud {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.cxStreak {
+  color: var(--ink-soft);
+}
+
+.cxHot {
+  color: var(--accent-strong);
+}
+
+.cxTimer {
+  background: var(--bg-deco);
+}
+
+.cxTimerFill {
+  background: var(--secondary-fill);
+}
+
+.cxTimerLow .cxTimerFill {
+  background: var(--accent-strong);
+}
+
+.cxType {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.cxFeedback {
+  display: grid;
+  gap: 8px;
+  border-inline-start: 6px solid var(--good);
+}
+
+.cxMiss {
+  border-inline-start-color: var(--accent-strong);
+}
+
+.cxVerdict {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.cxBonus {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.cxHow {
+  margin: 4px 0 0;
+  font: 800 1rem var(--font-display);
+}
+
+.cxSteps {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 4px;
+}
+
+.cxFinal {
+  margin: 0;
+  font: 900 3.4rem var(--font-display);
+  font-variant-numeric: tabular-nums;
+}

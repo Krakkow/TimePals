@@ -1,4 +1,11 @@
 // Persisted device state (DATA_MODEL §2) with load-time validation and repair.
+import {
+  initialChallenge,
+  STAGES,
+  type ChallengeProgress,
+  type StageId,
+  type StageRecord,
+} from '../../domain/challenge/index.ts';
 import { initialProgress } from '../../domain/progress/progress.ts';
 import { initialTutorState, sessionCount } from '../../domain/tutor/skills.ts';
 import {
@@ -38,6 +45,8 @@ export interface PersistedStateV1 {
   progress: Progress;
   games: Partial<Record<GameId, GameRecord>>;
   tutor: TutorStateV1;
+  /** Band C challenge track. Added after 1.0: older saves load with an empty record. */
+  challenge: ChallengeProgress;
 }
 
 export function defaultState(language: Lang): PersistedStateV1 {
@@ -55,6 +64,7 @@ export function defaultState(language: Lang): PersistedStateV1 {
     progress: {},
     games: {},
     tutor: initialTutorState(),
+    challenge: initialChallenge(),
   };
 }
 
@@ -192,7 +202,30 @@ function validTutor(x: unknown, sessionNo: number): TutorStateV1 | null {
   };
 }
 
-/** Validates stored state; a bad core resets everything, bad games/tutor slices reset alone. */
+const MAX_POINTS = 100_000_000;
+
+function validChallenge(x: unknown): ChallengeProgress | null {
+  if (!isObj(x) || !isNat(x['xp']) || typeof x['timer'] !== 'boolean' || !isObj(x['stages'])) {
+    return null;
+  }
+  const stages: Partial<Record<StageId, StageRecord>> = {};
+  for (const [k, v] of Object.entries(x['stages'])) {
+    if (!oneOf(k, STAGES)) {
+      continue;
+    }
+    if (!isObj(v) || !isNat(v['best']) || !isNat(v['plays']) || typeof v['cleared'] !== 'boolean') {
+      return null;
+    }
+    stages[k] = {
+      best: Math.min(v['best'], MAX_POINTS),
+      plays: Math.min(v['plays'], 100000),
+      cleared: v['cleared'],
+    };
+  }
+  return { xp: Math.min(x['xp'], MAX_POINTS), timer: x['timer'], stages };
+}
+
+/** Validates stored state; a bad core resets everything, bad games/tutor/challenge slices reset alone. */
 export function loadState(raw: unknown, fallbackLanguage: Lang): PersistedStateV1 {
   const fresh = defaultState(fallbackLanguage);
   if (!isObj(raw) || raw['schemaVersion'] !== 1) {
@@ -205,7 +238,8 @@ export function loadState(raw: unknown, fallbackLanguage: Lang): PersistedStateV
   }
   const games = validGames(raw['games']) ?? {};
   const tutor = validTutor(raw['tutor'], sessionCount(progress)) ?? initialTutorState();
-  return { schemaVersion: 1, settings, progress, games, tutor };
+  const challenge = validChallenge(raw['challenge']) ?? initialChallenge();
+  return { schemaVersion: 1, settings, progress, games, tutor, challenge };
 }
 
 export function parseStored(text: string | null): unknown {

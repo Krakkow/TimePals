@@ -42,6 +42,7 @@ test.describe('Privacy J11', { tag: '@privacy' }, () => {
       () => JSON.parse(window.localStorage.getItem('awl.state') ?? '{}') as Record<string, unknown>,
     );
     expect(Object.keys(stored).sort()).toEqual([
+      'challenge',
       'games',
       'progress',
       'schemaVersion',

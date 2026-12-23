@@ -132,20 +132,22 @@ export function Card({
   return <section className={`${styles['card']} ${className}`}>{children}</section>;
 }
 
-/** Digits, colon, delete, submit (FR-032). Always LTR. */
+/** Digits, colon (or decimal point), delete, submit (FR-032). Always LTR. */
 export function Keypad({
   value,
   onChange,
   onSubmit,
   disabled = false,
+  symbol = ':',
 }: {
   value: string;
   onChange: (v: string) => void;
   onSubmit: () => void;
   disabled?: boolean;
+  symbol?: ':' | '.';
 }) {
   const { i18n } = useApp();
-  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', ':', '0'];
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', symbol, '0'];
   return (
     <div className={styles['keypadWrap']}>
       <output className={styles['typed']} dir="ltr" aria-live="polite">

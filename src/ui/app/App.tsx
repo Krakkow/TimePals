@@ -22,6 +22,13 @@ const MatchItScreen = lazy(() =>
 const MyDayScreen = lazy(() =>
   import('../screens/MyDayScreen.tsx').then((m) => ({ default: m.MyDayScreen })),
 );
+// Band C (ages 10–13) plays the challenge track instead of the learning path.
+const ChallengeHomeScreen = lazy(() =>
+  import('../screens/ChallengeHomeScreen.tsx').then((m) => ({ default: m.ChallengeHomeScreen })),
+);
+const ChallengeScreen = lazy(() =>
+  import('../screens/ChallengeScreen.tsx').then((m) => ({ default: m.ChallengeScreen })),
+);
 
 function usePrefersReducedMotion(): boolean {
   const query = '(prefers-reduced-motion: reduce)';
@@ -114,14 +121,24 @@ export function App({ services }: { services: Services }) {
         dir={value.i18n.dir}
         lang={lang}
       >
-        {state.settings.band === null ? <BandScreen /> : <Routed route={route} />}
+        {state.settings.band === null ? (
+          <BandScreen />
+        ) : (
+          <Routed route={route} challengeTrack={band === 'C'} />
+        )}
       </div>
     </AppContext.Provider>
   );
 }
 
-function Routed({ route }: { route: Route }) {
+function Routed({ route, challengeTrack }: { route: Route; challengeTrack: boolean }) {
   switch (route.name) {
+    case 'challenge':
+      return (
+        <Suspense fallback={<main aria-busy="true" />}>
+          <ChallengeScreen key={`${route.stage}-${route.again ?? 0}`} stage={route.stage} />
+        </Suspense>
+      );
     case 'explore':
       return <ExploreScreen />;
     case 'lesson':
@@ -151,6 +168,12 @@ function Routed({ route }: { route: Route }) {
     case 'adult':
       return <AdultScreen />;
     default:
-      return <HomeScreen />;
+      return challengeTrack ? (
+        <Suspense fallback={<main aria-busy="true" />}>
+          <ChallengeHomeScreen />
+        </Suspense>
+      ) : (
+        <HomeScreen />
+      );
   }
 }

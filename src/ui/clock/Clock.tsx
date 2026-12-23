@@ -21,6 +21,17 @@ import styles from './Clock.module.css';
 const C = 100;
 const GEOM: ClockGeometry = { center: { x: C, y: C }, hourLength: 46, minuteLength: 72 };
 const NUMBERS: Hour12[] = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
+/** Face variants of the Band C challenge track. Static clocks only. */
+export interface ClockFace {
+  /** arabic 1–12, roman I–XII, ticks (no numerals), bare (only 12/3/6/9 marks). */
+  style: 'arabic' | 'roman' | 'ticks' | 'bare';
+  /** Drawn as seen in a mirror. */
+  mirror: boolean;
+  /** The whole face turned clockwise, in degrees. */
+  rotation: 0 | 90 | 180 | 270;
+}
 
 export interface ClockProps {
   time: Time12;
@@ -41,6 +52,9 @@ export interface ClockProps {
   partLabels?: { hour: string; minute: string; number: (n: number) => string };
   minTargetPx?: number;
   disabled?: boolean;
+  face?: ClockFace;
+  /** Draw only the face (no hands): the tap-a-position drill. */
+  hideHands?: boolean;
 }
 
 function polar(angle: number, r: number): Point {
@@ -71,7 +85,15 @@ export function Clock(props: ClockProps) {
     partLabels,
     minTargetPx = 48,
     disabled = false,
+    face,
   } = props;
+  const style = face?.style ?? 'arabic';
+  const faceTransform = [
+    face?.mirror === true ? `translate(${2 * C} 0) scale(-1 1)` : '',
+    face !== undefined && face.rotation !== 0 ? `rotate(${face.rotation} ${C} ${C})` : '',
+  ]
+    .filter((x) => x !== '')
+    .join(' ');
   const svgRef = useRef<SVGSVGElement | null>(null);
   const drag = useRef<{ id: number; hand: Hand; t: Time12 } | null>(null);
   const lastGrab = useRef<{ hand: Hand; point: Point } | null>(null);
@@ -236,118 +258,140 @@ export function Clock(props: ClockProps) {
       onPointerCancel={finish}
       data-time={`${shown.h}:${String(shown.m).padStart(2, '0')}`}
     >
-      <circle className={styles['rim']} cx={C} cy={C} r={97} />
-      <circle className={styles['face']} cx={C} cy={C} r={92} />
-      {Array.from({ length: 60 }, (_, i) => {
-        const big = i % 5 === 0;
-        const a = polar(i * 6, big ? 80 : 85);
-        const b = polar(i * 6, 90);
-        return (
-          <line
-            key={i}
-            className={big ? styles['tickBig'] : styles['tick']}
-            x1={a.x}
-            y1={a.y}
-            x2={b.x}
-            y2={b.y}
-          />
-        );
-      })}
-      {showMinuteRing &&
-        Array.from({ length: 12 }, (_, i) => {
-          const p = polar(i * 30, 74);
+      <g transform={faceTransform === '' ? undefined : faceTransform} data-face={style}>
+        <circle className={styles['rim']} cx={C} cy={C} r={97} />
+        <circle className={styles['face']} cx={C} cy={C} r={92} />
+        {Array.from({ length: 60 }, (_, i) => {
+          const big = i % 5 === 0;
+          if (style === 'bare' && i % 15 !== 0) {
+            return null;
+          }
+          const strong = style === 'bare' || (style === 'ticks' && big);
+          const a = polar(i * 6, strong ? 76 : big ? 80 : 85);
+          const b = polar(i * 6, 90);
           return (
-            <text key={i} className={styles['ring']} x={p.x} y={p.y} aria-hidden="true">
-              {String(i * 5).padStart(2, '0')}
-            </text>
+            <line
+              key={i}
+              className={strong ? styles['tickHour'] : big ? styles['tickBig'] : styles['tick']}
+              x1={a.x}
+              y1={a.y}
+              x2={b.x}
+              y2={b.y}
+            />
           );
         })}
-      {NUMBERS.map((n) => {
-        const p = polar((n % 12) * 30, showMinuteRing ? 58 : 66);
-        const on = isHighlighted(highlight, 'number', n);
-        const text = (
-          <text className={`${styles['number']} ${on ? styles['numberOn'] : ''}`} x={p.x} y={p.y}>
-            {n}
-          </text>
-        );
-        if (!tapMode) {
+        {showMinuteRing &&
+          Array.from({ length: 12 }, (_, i) => {
+            const p = polar(i * 30, 74);
+            return (
+              <text key={i} className={styles['ring']} x={p.x} y={p.y} aria-hidden="true">
+                {String(i * 5).padStart(2, '0')}
+              </text>
+            );
+          })}
+        {NUMBERS.map((n) => {
+          const p = polar((n % 12) * 30, showMinuteRing ? 58 : 66);
+          const on = isHighlighted(highlight, 'number', n);
+          const numeral = style === 'roman' ? ROMAN[n] : style === 'arabic' ? String(n) : null;
+          const text =
+            numeral === null ? null : (
+              <text
+                className={`${styles['number']} ${style === 'roman' ? styles['roman'] : ''} ${on ? styles['numberOn'] : ''}`}
+                x={p.x}
+                y={p.y}
+              >
+                {numeral}
+              </text>
+            );
+          if (!tapMode) {
+            return (
+              <g key={n} aria-hidden="true">
+                {text}
+              </g>
+            );
+          }
           return (
-            <g key={n} aria-hidden="true">
+            <g
+              key={n}
+              role="button"
+              tabIndex={disabled ? -1 : 0}
+              aria-label={partLabels?.number(n)}
+              className={styles['tapTarget']}
+              onClick={() => !disabled && onTapPart({ kind: 'number', n })}
+              onKeyDown={(e) => {
+                if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  onTapPart({ kind: 'number', n });
+                }
+              }}
+            >
+              <circle cx={p.x} cy={p.y} r={13} className={styles['hit']} />
               {text}
             </g>
           );
-        }
-        return (
-          <g
-            key={n}
-            role="button"
-            tabIndex={disabled ? -1 : 0}
-            aria-label={partLabels?.number(n)}
-            className={styles['tapTarget']}
-            onClick={() => !disabled && onTapPart({ kind: 'number', n })}
-            onKeyDown={(e) => {
-              if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-                e.preventDefault();
-                onTapPart({ kind: 'number', n });
-              }
-            }}
-          >
-            <circle cx={p.x} cy={p.y} r={13} className={styles['hit']} />
-            {text}
+        })}
+        {ghostAngles !== null && (
+          <g className={styles['ghost']} aria-hidden="true">
+            <line
+              x1={C}
+              y1={C}
+              {...pt('x2', 'y2', polar(ghostAngles.hour, GEOM.hourLength))}
+              className={styles['hourHand']}
+            />
+            <line
+              x1={C}
+              y1={C}
+              {...pt('x2', 'y2', polar(ghostAngles.minute, GEOM.minuteLength))}
+              className={styles['minuteHand']}
+            />
           </g>
-        );
-      })}
-      {ghostAngles !== null && (
-        <g className={styles['ghost']} aria-hidden="true">
-          <line
-            x1={C}
-            y1={C}
-            {...pt('x2', 'y2', polar(ghostAngles.hour, GEOM.hourLength))}
-            className={styles['hourHand']}
-          />
-          <line
-            x1={C}
-            y1={C}
-            {...pt('x2', 'y2', polar(ghostAngles.minute, GEOM.minuteLength))}
-            className={styles['minuteHand']}
-          />
-        </g>
-      )}
-      <g
-        {...handProps('hour')}
-        className={`${styles['hand']} ${hl('hourHand') ? styles['handOn'] : ''} ${active === 'hour' ? styles['dragging'] : ''}`}
-        data-hand="hour"
-      >
-        <line
-          x1={C}
-          y1={C}
-          x2={hourTip.x}
-          y2={hourTip.y}
-          className={styles['hit']}
-          strokeWidth={tapMode ? 26 : 18}
-        />
-        <line x1={C} y1={C} x2={hourTip.x} y2={hourTip.y} className={styles['hourHand']} />
-        <circle cx={hourTip.x} cy={hourTip.y} r={3} className={styles['hourKnob']} />
-      </g>
-      <g
-        {...handProps('minute')}
-        className={`${styles['hand']} ${hl('minuteHand') ? styles['handOn'] : ''} ${active === 'minute' ? styles['dragging'] : ''}`}
-        data-hand="minute"
-      >
-        <line
-          x1={C}
-          y1={C}
-          x2={minuteTip.x}
-          y2={minuteTip.y}
-          className={styles['hit']}
-          strokeWidth={tapMode ? 22 : 16}
-        />
-        <line x1={C} y1={C} x2={minuteTip.x} y2={minuteTip.y} className={styles['minuteHand']} />
-        {interactive && (
-          <circle cx={minuteTip.x} cy={minuteTip.y} r={5} className={styles['minuteKnob']} />
         )}
+        {props.hideHands !== true && (
+          <>
+            <g
+              {...handProps('hour')}
+              className={`${styles['hand']} ${hl('hourHand') ? styles['handOn'] : ''} ${active === 'hour' ? styles['dragging'] : ''}`}
+              data-hand="hour"
+            >
+              <line
+                x1={C}
+                y1={C}
+                x2={hourTip.x}
+                y2={hourTip.y}
+                className={styles['hit']}
+                strokeWidth={tapMode ? 26 : 18}
+              />
+              <line x1={C} y1={C} x2={hourTip.x} y2={hourTip.y} className={styles['hourHand']} />
+              <circle cx={hourTip.x} cy={hourTip.y} r={3} className={styles['hourKnob']} />
+            </g>
+            <g
+              {...handProps('minute')}
+              className={`${styles['hand']} ${hl('minuteHand') ? styles['handOn'] : ''} ${active === 'minute' ? styles['dragging'] : ''}`}
+              data-hand="minute"
+            >
+              <line
+                x1={C}
+                y1={C}
+                x2={minuteTip.x}
+                y2={minuteTip.y}
+                className={styles['hit']}
+                strokeWidth={tapMode ? 22 : 16}
+              />
+              <line
+                x1={C}
+                y1={C}
+                x2={minuteTip.x}
+                y2={minuteTip.y}
+                className={styles['minuteHand']}
+              />
+              {interactive && (
+                <circle cx={minuteTip.x} cy={minuteTip.y} r={5} className={styles['minuteKnob']} />
+              )}
+            </g>
+          </>
+        )}
+        <circle cx={C} cy={C} r={5} className={styles['pin']} />
       </g>
-      <circle cx={C} cy={C} r={5} className={styles['pin']} />
     </svg>
   );
 }
