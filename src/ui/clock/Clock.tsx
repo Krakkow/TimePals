@@ -242,6 +242,50 @@ export function Clock(props: ClockProps) {
     } as const;
   };
 
+  // In tap mode the numbers are drawn above the hands, so a hand pointing at a
+  // number never covers that number's tap target.
+  const numbers = NUMBERS.map((n) => {
+    const p = polar((n % 12) * 30, showMinuteRing ? 58 : 66);
+    const on = isHighlighted(highlight, 'number', n);
+    const numeral = style === 'roman' ? ROMAN[n] : style === 'arabic' ? String(n) : null;
+    const text =
+      numeral === null ? null : (
+        <text
+          className={`${styles['number']} ${style === 'roman' ? styles['roman'] : ''} ${on ? styles['numberOn'] : ''}`}
+          x={p.x}
+          y={p.y}
+        >
+          {numeral}
+        </text>
+      );
+    if (!tapMode) {
+      return (
+        <g key={n} aria-hidden="true">
+          {text}
+        </g>
+      );
+    }
+    return (
+      <g
+        key={n}
+        role="button"
+        tabIndex={disabled ? -1 : 0}
+        aria-label={partLabels?.number(n)}
+        className={styles['tapTarget']}
+        onClick={() => !disabled && onTapPart({ kind: 'number', n })}
+        onKeyDown={(e) => {
+          if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            onTapPart({ kind: 'number', n });
+          }
+        }}
+      >
+        <circle cx={p.x} cy={p.y} r={13} className={styles['hit']} />
+        {text}
+      </g>
+    );
+  });
+
   return (
     <svg
       ref={svgRef}
@@ -289,47 +333,7 @@ export function Clock(props: ClockProps) {
               </text>
             );
           })}
-        {NUMBERS.map((n) => {
-          const p = polar((n % 12) * 30, showMinuteRing ? 58 : 66);
-          const on = isHighlighted(highlight, 'number', n);
-          const numeral = style === 'roman' ? ROMAN[n] : style === 'arabic' ? String(n) : null;
-          const text =
-            numeral === null ? null : (
-              <text
-                className={`${styles['number']} ${style === 'roman' ? styles['roman'] : ''} ${on ? styles['numberOn'] : ''}`}
-                x={p.x}
-                y={p.y}
-              >
-                {numeral}
-              </text>
-            );
-          if (!tapMode) {
-            return (
-              <g key={n} aria-hidden="true">
-                {text}
-              </g>
-            );
-          }
-          return (
-            <g
-              key={n}
-              role="button"
-              tabIndex={disabled ? -1 : 0}
-              aria-label={partLabels?.number(n)}
-              className={styles['tapTarget']}
-              onClick={() => !disabled && onTapPart({ kind: 'number', n })}
-              onKeyDown={(e) => {
-                if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-                  e.preventDefault();
-                  onTapPart({ kind: 'number', n });
-                }
-              }}
-            >
-              <circle cx={p.x} cy={p.y} r={13} className={styles['hit']} />
-              {text}
-            </g>
-          );
-        })}
+        {!tapMode && numbers}
         {ghostAngles !== null && (
           <g className={styles['ghost']} aria-hidden="true">
             <line
@@ -390,6 +394,7 @@ export function Clock(props: ClockProps) {
             </g>
           </>
         )}
+        {tapMode && numbers}
         <circle cx={C} cy={C} r={5} className={styles['pin']} />
       </g>
     </svg>
